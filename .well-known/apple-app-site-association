@@ -14,6 +14,15 @@
             "comment": "Links aus Drawmory 0.2 (Vorlage im Teil hinter #)"
           }
         ]
+      },
+      {
+        "appIDs": ["7LPBMXVK6D.de.mathesnack.app"],
+        "components": [
+          {
+            "/": "/MatheSnack/open/*",
+            "comment": "QR-Codes von MatheSnack (Spielcode im Teil hinter #)"
+          }
+        ]
       }
     ]
   }
