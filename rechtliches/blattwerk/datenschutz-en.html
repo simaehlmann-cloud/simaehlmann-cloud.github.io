@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:">
+<meta name="robots" content="index, follow">
+<title>Privacy policy – Blattwerk</title>
+<meta name="theme-color" content="#2440b3">
+<style>
+  :root { --bg:#e6e9f0; --card:#fff; --text:#1a2030; --accent:#2440b3; --muted:#566074; --line:#d2d7e2; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#13161d; --card:#1b1f28; --text:#e5e8ef; --accent:#8ea2ff; --muted:#9aa3b6; --line:#323949; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; padding:calc(24px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));
+    background:var(--bg); color:var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height:1.6;
+  }
+  main { max-width:760px; margin:0 auto; background:var(--card);
+         border:1px solid var(--line); border-radius:14px; padding:24px; }
+  h1 { font-size:clamp(24px,5vw,32px); margin:0 0 4px; }
+  h2 { font-size:clamp(18px,4vw,21px); margin:30px 0 8px; }
+  .stand { color:var(--muted); font-size:14px; margin:0 0 24px; }
+  ul { padding-left:20px; }
+  a { color:var(--accent); }
+  address { font-style:normal; }
+  pre { white-space:pre-wrap; font-size:12px; background:var(--bg); padding:12px; border-radius:8px; overflow-x:auto; }
+  .links { margin-top:32px; display:flex; flex-wrap:wrap; gap:12px; }
+  .links a { display:inline-block; padding:12px 20px; background:var(--accent);
+             color:#fff; border-radius:10px; text-decoration:none; font-weight:600; }
+  @media (prefers-color-scheme: dark) { .links a { color:#0c1022; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy policy</h1>
+  <p class="stand">Blattwerk · Last updated: December 2026</p>
+  <p><em>This is a translation for your convenience. The German version is legally binding.</em></p>
+
+  <h2>1. Controller</h2>
+  <p>The controller within the meaning of Art. 4(7) GDPR is:</p>
+  <address>
+    Wisdompeak Apps<br>
+    Owner: Simon Mählmann<br>
+    Oderstraße 13<br>
+    28844 Weyhe<br>
+    Germany
+  </address>
+  <p>Email: <a href="mailto:smaehlmann.appdev@gmail.com">smaehlmann.appdev@gmail.com</a></p>
+  <p>No data protection officer has been appointed, as the requirements of Art. 37 GDPR
+     and Section 38 of the German Federal Data Protection Act (BDSG) are not met.</p>
+
+  <h2>2. Principle: no data collection</h2>
+  <p>
+    Blattwerk does not process any personal data on the provider’s servers.
+    The app works entirely offline. There are no user accounts, no registration,
+    no analytics or tracking services, no advertising and no sharing of data with third parties.
+  </p>
+
+  <h2>3. Data stored on the device</h2>
+  <p>So that you can continue working on your worksheets, the app stores on the device:</p>
+  <ul>
+    <li>a copy of the PDF files you open in the app</li>
+    <li>your edits: texts, formulas, highlights, text fields, checkboxes, tables,
+        shapes, lines, coordinate systems, backgrounds, stored answers and points</li>
+    <li>font files that you add to the app yourself</li>
+    <li>your settings, such as colours, font size and appearance</li>
+    <li>images and photos that you insert into a sheet</li>
+    <li>the name of each sheet and the time of its last change</li>
+    <li>whether the full version has been purchased</li>
+    <li>your own templates</li>
+    <li>the number of your exports and whether you have already been asked for a rating</li>
+  </ul>
+  <p>
+    This data is kept in the app’s protected storage (IndexedDB). The app also stores sheets,
+    original PDFs and templates as files in its own folder, which other apps cannot access, so
+    that they are preserved if the operating system clears the app’s storage. On iOS this folder
+    is part of your device backup (iCloud or computer) if you have it switched on. The provider
+    receives none of this. The app never transfers this data. You can delete individual sheets
+    under “My documents”. Uninstalling the app removes all data completely.
+  </p>
+
+  <h2>4. Note on data of students</h2>
+  <p>
+    If you open worksheets containing names or answers of students, such as returned filled-in
+    PDFs, you process personal data under your own responsibility. As this data does not leave
+    the device, it is not transmitted to the provider. Please nevertheless observe the rules of
+    your school and the applicable regulations on data protection in schools.
+  </p>
+  <p>
+    With the function “Evaluate filled-in PDFs”, the app reads the form fields of the student PDFs
+    you select only in the device’s working memory, compares them with the stored answers and
+    shows the result. The files and results are neither saved nor transferred. An evaluation table
+    (CSV) and corrected PDFs (with ticks, answers and your comment) are only created if you
+    explicitly create them; you decide where you pass these files on to.
+  </p>
+  <p>
+    QR codes for self-checking only contain the text that is visibly stored on the sheet
+    (answers on the page or your own text). They do not point to any server and work without
+    internet.
+  </p>
+
+  <h2>5. Permissions</h2>
+  <p>
+    The app does not request permissions for the microphone, contacts, location or telephony.
+    If you choose “Take photo” when inserting an image, your device asks once for access to the
+    camera. The photo is only added to the sheet you are currently editing. Enhancing photos
+    (straightening, brightening) and text recognition also take place entirely on your device;
+    no data is transferred for this. You select images from your photo library using the
+    operating system’s picker; the app only sees the images you select.
+  </p>
+  <p>
+    If you open a PDF from another app with “Open in Blattwerk”, the operating system places a
+    copy for the app; Blattwerk reads it and then deletes the copy.
+  </p>
+  <p>
+    When you export a PDF or a project file, the file is placed in a temporary app folder and
+    passed on via your device’s share function. Where the file goes after that is up to you alone.
+  </p>
+
+  <h2>6. Internet connections</h2>
+  <p>
+    The app does not connect to servers of the provider or third parties. All libraries used
+    (pdf.js, pdf-lib, fontkit, qrcode-generator, Tesseract, cordova-plugin-purchase, cordova-plugin-file)
+    and fonts (Noto) are part of the app and are not loaded from external servers. You can find
+    the licences in the app under “Licences”.
+  </p>
+  <p>
+    The only exception is the full version: at startup and when purchasing, the app queries the
+    price and purchase status of the full version via the operating system’s purchase interface
+    (StoreKit from Apple or Google Play Billing). Purchase, payment and “Restore purchases” are
+    handled solely by the respective store operator with your account. The provider does not
+    receive any personal data, only the usual aggregated sales figures. Worksheets, images and
+    data of students are not involved.
+  </p>
+  <p>
+    After a few successful exports, the app asks once for a rating via the operating system’s
+    rating function (Apple or Google Play). Whether the window appears and what you enter there
+    is processed solely by the store operator; the app does not learn anything about it.
+  </p>
+
+  <h2>7. Download from an app store and in-app purchase</h2>
+  <p>
+    When you download the app and buy the full version through an app store, its operator
+    processes data independently (such as account, device, payment data and time). The provider
+    of this app has no influence on this. The privacy policy of the respective operator applies.
+  </p>
+
+  <h2>8. Your rights</h2>
+  <p>
+    You have the rights of access, rectification, erasure, restriction of processing, data
+    portability and objection under Art. 15 to 21 GDPR, as well as the right to lodge a complaint
+    with a supervisory authority. As the provider does not store any personal data, requests for
+    access or erasure addressed to the provider will generally have nothing to refer to.
+    You can delete all data yourself in the app at any time.
+  </p>
+
+  <h2>9. Changes to this policy</h2>
+  <p>
+    This policy will be updated as soon as functions of the app that are relevant to data
+    protection change. The current version is available in the app and on this page.
+  </p>
+
+  <h2>10. Contact</h2>
+  <p>If you have any questions about data protection, please contact <a href="mailto:smaehlmann.appdev@gmail.com">smaehlmann.appdev@gmail.com</a>.</p>
+
+  <div class="links">
+    <a href="index.html">Overview</a>
+    <a href="impressum-en.html">Legal notice</a>
+  </div>
+</main>
+</body>
+</html>
