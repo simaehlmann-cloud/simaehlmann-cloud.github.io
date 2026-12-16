@@ -22,3 +22,16 @@ Die Seiten von FairMix und Drawmory (`/FairMix/`, `/Drawmory/`) bleiben davon
 unberührt. Die Freigabe gilt nur für die Pfade `/Drawmory/open/…` und alte
 Links `/Drawmory/#t=…` – Datenschutzerklärung und Impressum öffnen weiterhin
 im Browser.
+
+## Rechtstexte der Apps (`rechtliches/…`)
+
+Die App-Repos (Zirkelwerk, MathFunctions Explorer, …) sind privat; GitHub Pages
+läuft im kostenlosen Konto nur aus öffentlichen Repos. Deshalb liegen
+Datenschutzerklärung und Impressum hier, je App ein Ordner.
+
+| Ordner | Quelle | Datenschutz-URL in App Store Connect |
+|---|---|---|
+| `rechtliches/mathfunctions/` | Repo MathFunctions-Explorer, `npm run legal` → `docs/rechtliches/mathfunctions/` | `https://simaehlmann-cloud.github.io/rechtliches/mathfunctions/datenschutz.html` (normale App und Schulversion) |
+
+Die Dateien hier nie von Hand ändern: im App-Repo ändern, `npm run legal`
+ausführen und den Ordner `docs/rechtliches/mathfunctions/` hierher kopieren.
