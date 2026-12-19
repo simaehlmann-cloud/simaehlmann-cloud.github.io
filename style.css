@@ -127,3 +127,17 @@ html{overflow-x:hidden}
 .pickmenu a:hover,.pickmenu a:focus-visible{background:var(--card);text-decoration:none}
 .pickmenu b{display:block;font-size:15px}.pickmenu small{display:block;font-size:13px;font-weight:400;color:var(--soft);line-height:1.35}
 .schoolnote{margin:14px 0 0;font-size:15px;color:#c9cff5;max-width:40em}
+
+/* Für Schulen */
+.schools{background:var(--card)}
+.schoolgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px;margin-top:24px}
+.school{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:20px}
+.school img{width:64px;height:64px;border-radius:22%}
+.school p{margin:4px 0 10px;color:var(--soft);font-size:15px;line-height:1.45}
+.school .price{color:var(--ink);margin:2px 0 6px}.school .price b{color:var(--ink)}
+.disc{display:inline-block;font-size:13px;font-weight:700;background:var(--sun);color:#17213b;border-radius:99px;padding:2px 10px;margin-bottom:4px}
+.facts3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:40px}
+.facts3 h3{font-size:19px;margin-bottom:.5em}
+.facts3 p,.facts3 ol{margin:0;color:var(--soft);font-size:15.5px}
+.facts3 ol{padding-left:1.2em}.facts3 li{margin-bottom:6px}
+.yt{background:var(--bg)}

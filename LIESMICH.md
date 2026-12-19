@@ -13,6 +13,7 @@ der Domain – bei GitHub Pages ist das dieses besondere Repo, nicht das Repo
 | `index.html`, `style.css`, `site.js` | Startseite mit allen Apps, YouTube, Über mich, Kontakt |
 | `impressum.html`, `datenschutz.html` | Impressum und Datenschutzerklärung der Website |
 | `apps/<app>/` | Eine Seite pro App mit Screenshots und Beschreibung (erzeugt, siehe unten) |
+| `robots.txt`, `sitemap.xml` | Für Suchmaschinen (Sitemap wird erzeugt) |
 | `logo.svg`, `og-image.png`, `apple-touch-icon.png` | Logo, Vorschaubild für geteilte Links, Homescreen-Icon |
 
 **Vor dem Hochladen:** In `apple-app-site-association` `DEINE_TEAM_ID` durch
@@ -51,11 +52,12 @@ Hand geschrieben:
    Schul-Edition, `legal` = Ordner unter `rechtliches/`, oder `privacy` = Pfad
    der Datenschutzerklärung auf der Projektseite der App, z. B.
    `TacticBoard/datenschutz.html`; `iap: true` = gratis mit Vollversion per
-   In-App-Kauf).
+   In-App-Kauf; `edu_discount: true` = Schulversion mit Bildungsrabatt ab 20
+   Lizenzen).
 2. Im Repo-Wurzelverzeichnis `python3 werkzeuge/app-seiten.py` ausführen.
    Das holt Beschreibung, Screenshots, Icon, Version und Preis aus dem App Store
    und schreibt `apps/<app>/` sowie die Liste in `index.html` (zwischen den
-   Marken `APPS:START`/`APPS:END` und `WALL:START`/`WALL:END`) neu.
+   Marken `APPS`, `WALL` und `SCHULEN`) sowie `sitemap.xml` neu.
 3. Änderungen prüfen und committen.
 
 Bei einer eigenen Domain `SITE` in `werkzeuge/app-seiten.py` sowie die

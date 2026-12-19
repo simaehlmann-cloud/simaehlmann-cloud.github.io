@@ -106,6 +106,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="icon" href="{up}logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="stylesheet" href="{up}style.css">
+{extra}
 </head>
 <body>
 """
@@ -113,7 +114,7 @@ HEAD = """<!DOCTYPE html>
 NAV = """<header><div class="wrap">
   <a class="logo" href="{up}index.html"><img src="{up}logo.svg" alt="" width="42" height="42">Wisdompeak Apps</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
-  <nav id="nav"><a href="{up}index.html#apps">Meine Apps</a><a href="{up}index.html#youtube">YouTube</a><a href="{up}index.html#ueber-mich">Über mich</a><a href="{up}index.html#kontakt">Kontakt</a></nav>
+  <nav id="nav"><a href="{up}index.html#apps">Meine Apps</a><a href="{up}index.html#schulen">Für Schulen</a><a href="{up}index.html#youtube">YouTube</a><a href="{up}index.html#ueber-mich">Über mich</a><a href="{up}index.html#kontakt">Kontakt</a></nav>
 </div></header>
 """
 
@@ -183,7 +184,8 @@ def app_page(a, s, shots, school=None):
 </main>
 """
     desc = a["tagline"]
-    return (HEAD.format(title=e(f'{a["name"]} – Wisdompeak Apps'), desc=e(desc), up=up, ogimg=f'{SITE}apps/{a["slug"]}/icon.jpg')
+    extra = f'<link rel="canonical" href="{SITE}apps/{a["slug"]}/">\n' + jsonld(a, s)
+    return (HEAD.format(title=e(f'{a["name"]} – Wisdompeak Apps'), desc=e(desc), up=up, ogimg=f'{SITE}apps/{a["slug"]}/icon.jpg', extra=extra)
             + NAV.format(up=up) + body + FOOT.format(up=up))
 
 
@@ -217,6 +219,37 @@ def card(a, s, school=None):
             f'<div class="links">{"".join(links)}</div></div></article>')
 
 
+def school_card(a, s, sch):
+    disc = '<span class="disc">Bildungsrabatt ab 20 Lizenzen</span>' if a.get("edu_discount") else ""
+    return (f'<article class="school"><img src="apps/{a["slug"]}/icon.jpg" alt="" loading="lazy" width="64" height="64">'
+            f'<div><h3>{e(sch.get("trackName") or a["name"])}</h3>'
+            f'<p class="price"><b>{e(sch.get("formattedPrice") or "")}</b> einmalig · alle Funktionen · keine In-App-Käufe</p>{disc}'
+            f'<p>{e(a["tagline"])}</p>'
+            f'<div class="links"><a href="{AS.format(a["school"])}">Im App Store</a><a href="apps/{a["slug"]}/">Mehr zur App</a></div></div></article>')
+
+
+def sitemap(apps):
+    urls = [""] + [f"apps/{a['slug']}/" for a in apps]
+    body = "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls)
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n"
+
+
+def jsonld(a, s):
+    p = (s.get("formattedPrice") or "").replace("€", "").replace(",", ".").strip()
+    offers = {"@type": "Offer", "price": "0" if p.lower() == "gratis" or not p else p, "priceCurrency": "EUR"}
+    data = {"@context": "https://schema.org", "@type": "MobileApplication", "name": a["name"],
+            "description": a["tagline"], "operatingSystem": f'iOS {s.get("minimumOsVersion")}, iPadOS',
+            "applicationCategory": "EducationalApplication" if a["cat"] in ("lernen", "schule") else
+            ("SportsApplication" if a["cat"] == "sport" else "GameApplication" if "Spiele" in (s.get("genres") or []) else "LifestyleApplication"),
+            "image": f'{SITE}apps/{a["slug"]}/icon.jpg', "url": f'{SITE}apps/{a["slug"]}/',
+            "installUrl": AS.format(a["id"]), "offers": offers,
+            "author": {"@type": "Person", "name": "Simon Mählmann"},
+            "publisher": {"@type": "Organization", "name": "Wisdompeak Apps", "url": SITE}}
+    if s.get("version"):
+        data["softwareVersion"] = s["version"]
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
 def replace_block(text, name, content):
     start, end = f"<!-- {name}:START -->", f"<!-- {name}:END -->"
     pat = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
@@ -230,7 +263,7 @@ def main():
     with open(CONF, encoding="utf-8") as f:
         apps = json.load(f)
     store = load_store(offline)
-    cards, wall = [], []
+    cards, wall, schools = [], [], []
     for a in apps:
         s = store.get(str(a["id"]))
         if not s:
@@ -255,6 +288,8 @@ def main():
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(app_page(a, s, shots, store.get(str(a.get("school")))))
         cards.append(card(a, s, store.get(str(a.get("school")))))
+        if a.get("school") and store.get(str(a["school"])):
+            schools.append(school_card(a, s, store[str(a["school"])]))
         if len(wall) < 16:
             wall.append(f'<a href="apps/{a["slug"]}/" aria-label="{e(a["name"])}"><img src="apps/{a["slug"]}/icon.jpg" alt="" width="128" height="128"></a>')
     idx = os.path.join(ROOT, "index.html")
@@ -262,9 +297,12 @@ def main():
         t = f.read()
     t = replace_block(t, "APPS", "\n".join(cards))
     t = replace_block(t, "WALL", "\n".join(wall))
+    t = replace_block(t, "SCHULEN", "\n".join(schools))
     t = re.sub(r'(<b id="n-apps">)\d+(</b>)', rf"\g<1>{len(cards)}\2", t)
     with open(idx, "w", encoding="utf-8") as f:
         f.write(t)
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(sitemap([a for a in apps if str(a["id"]) in store]))
     print(f"{len(cards)} App-Seiten geschrieben.")
 
 
