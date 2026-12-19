@@ -105,7 +105,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="theme-color" content="#1f2c4d">
 <link rel="icon" href="{up}logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
-<link rel="stylesheet" href="{up}style.css?v=3">
+<link rel="stylesheet" href="{up}style.css?v=4">
 {extra}
 </head>
 <body>
