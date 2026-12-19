@@ -131,10 +131,13 @@ APPLE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>'
 
 
-def app_page(a, s, shots):
+def app_page(a, s, shots, school=None):
     up = "../../"
     price = s.get("formattedPrice") or ""
     btns = [f'<a class="btn sun" href="{AS.format(a["id"])}">{APPLE_SVG}<span><small>Laden im</small><b>App Store</b></span></a>']
+    if a.get("school"):
+        btns[0] = btns[0].replace("<small>Laden im</small>", "<small>Normale Version im</small>")
+        btns.append(f'<a class="btn" href="{AS.format(a["school"])}">{APPLE_SVG}<span><small>Schulversion im</small><b>App Store</b></span></a>')
     if a.get("play"):
         btns.append(f'<a class="btn" href="{GP.format(a["play"])}">{PLAY_SVG}<span><small>Jetzt bei</small><b>Google Play</b></span></a>')
     facts = [("Preis", price), ("Kategorie", CATS[a["cat"]]), ("Version", s.get("version") or ""),
@@ -142,13 +145,14 @@ def app_page(a, s, shots):
     if a.get("play"):
         facts.append(("Android", "bei Google Play"))
     links = []
-    if a.get("school"):
-        links.append(f'<a href="{AS.format(a["school"])}">Schul-Edition im App Store</a>')
     if a.get("legal"):
         links.append(f'<a href="{up}{a["legal"]}datenschutz.html">Datenschutzerklärung der App</a>')
         links.append(f'<a href="{up}{a["legal"]}impressum.html">Impressum der App</a>')
     if a.get("privacy"):
         links.append(f'<a href="{up}{e(a["privacy"])}">Datenschutzerklärung der App</a>')
+    sp = (school or {}).get("formattedPrice") or ""
+    schoolnote = (f'<p class="schoolnote">Die Schulversion ({e(sp)}) enthält alle Funktionen ohne In-App-Käufe und lässt sich über Apple School Manager auf Schul-iPads verteilen.</p>'
+                  if a.get("school") else "")
     shot_html = "".join(
         f'<img src="{f}" alt="Screenshot {i + 1} von {e(a["name"])}" loading="lazy" width="{w}" height="{h}">'
         for i, (f, w, h) in enumerate(shots))
@@ -159,7 +163,7 @@ def app_page(a, s, shots):
     <p class="crumb"><a href="{up}index.html#apps">Alle Apps</a> · {e(CATS[a["cat"]])}</p>
     <h1>{e(a["name"])}</h1>
     <p class="lead">{e(a["tagline"])}</p>
-    <div class="btns">{"".join(btns)}</div>
+    <div class="btns">{"".join(btns)}</div>{schoolnote}
   </div>
 </div></section>
 <section class="shots-band" aria-label="Screenshots"><div class="wrap">
@@ -183,9 +187,17 @@ def app_page(a, s, shots):
             + NAV.format(up=up) + body + FOOT.format(up=up))
 
 
-def card(a, s):
+def card(a, s, school=None):
     price = s.get("formattedPrice") or ""
-    links = [f'<a href="apps/{a["slug"]}/">Details</a>', f'<a href="{AS.format(a["id"])}">App Store</a>']
+    links = [f'<a href="apps/{a["slug"]}/">Details</a>']
+    if a.get("school"):
+        sp = (school or {}).get("formattedPrice") or ""
+        links.append(f'<details class="pick"><summary>App Store</summary><div class="pickmenu">'
+                     f'<a href="{AS.format(a["id"])}"><b>Normale Version</b><small>{e(price)}, für alle</small></a>'
+                     f'<a href="{AS.format(a["school"])}"><b>Schulversion</b><small>{e(sp)}, ohne In-App-Käufe, für Schul-iPads</small></a>'
+                     f'</div></details>')
+    else:
+        links.append(f'<a href="{AS.format(a["id"])}">App Store</a>')
     if a.get("play"):
         links.append(f'<a href="{GP.format(a["play"])}">Google Play</a>')
     return (f'<article class="app" data-cat="{a["cat"]}">'
@@ -231,8 +243,8 @@ def main():
             if old.startswith("screen-") and old not in {n for n, _, _ in shots}:
                 os.remove(os.path.join(d, old))
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
-            f.write(app_page(a, s, shots))
-        cards.append(card(a, s))
+            f.write(app_page(a, s, shots, store.get(str(a.get("school")))))
+        cards.append(card(a, s, store.get(str(a.get("school")))))
         if len(wall) < 16:
             wall.append(f'<a href="apps/{a["slug"]}/" aria-label="{e(a["name"])}"><img src="apps/{a["slug"]}/icon.jpg" alt="" width="128" height="128"></a>')
     idx = os.path.join(ROOT, "index.html")
