@@ -133,7 +133,7 @@ PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0
 
 def app_page(a, s, shots, school=None):
     up = "../../"
-    price = s.get("formattedPrice") or ""
+    price = price_long(a, s)
     btns = [f'<a class="btn sun" href="{AS.format(a["id"])}">{APPLE_SVG}<span><small>Laden im</small><b>App Store</b></span></a>']
     if a.get("school"):
         btns[0] = btns[0].replace("<small>Laden im</small>", "<small>Normale Version im</small>")
@@ -187,14 +187,24 @@ def app_page(a, s, shots, school=None):
             + NAV.format(up=up) + body + FOOT.format(up=up))
 
 
+def price_short(a, s):
+    p = s.get("formattedPrice") or ""
+    return f"{p} + In-App-Kauf" if a.get("iap") else p
+
+
+def price_long(a, s):
+    p = s.get("formattedPrice") or ""
+    return f"{p} zum Ausprobieren, Vollversion als einmaliger In-App-Kauf (kein Abo)" if a.get("iap") else p
+
+
 def card(a, s, school=None):
-    price = s.get("formattedPrice") or ""
+    price = price_short(a, s)
     links = [f'<a href="apps/{a["slug"]}/">Details</a>']
     if a.get("school"):
         sp = (school or {}).get("formattedPrice") or ""
         links.append(f'<details class="pick"><summary>App Store</summary><div class="pickmenu">'
-                     f'<a href="{AS.format(a["id"])}"><b>Normale Version</b><small>{e(price)}, für alle</small></a>'
-                     f'<a href="{AS.format(a["school"])}"><b>Schulversion</b><small>{e(sp)}, ohne In-App-Käufe, für Schul-iPads</small></a>'
+                     f'<a href="{AS.format(a["id"])}"><b>Normale Version</b><small>{"Gratis starten, Vollversion per In-App-Kauf" if a.get("iap") else e(price)}</small></a>'
+                     f'<a href="{AS.format(a["school"])}"><b>Schulversion</b><small>{e(sp)} einmalig, alles enthalten, ohne In-App-Käufe, für Schul-iPads</small></a>'
                      f'</div></details>')
     else:
         links.append(f'<a href="{AS.format(a["id"])}">App Store</a>')
