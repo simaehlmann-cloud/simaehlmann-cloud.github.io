@@ -17,6 +17,12 @@
     });
   }
 
+  // Auswahl Normal/Schulversion: nur eine offen, schließen bei Klick daneben oder Escape
+  const picks = document.querySelectorAll('details.pick');
+  picks.forEach(d => d.addEventListener('toggle', () => { if (d.open) picks.forEach(o => { if (o !== d) o.open = false; }); }));
+  document.addEventListener('click', e => picks.forEach(d => { if (d.open && !d.contains(e.target)) d.open = false; }));
+  addEventListener('keydown', e => { if (e.key === 'Escape') picks.forEach(d => d.open = false); });
+
   const shots = document.getElementById('shots');
   if (shots) {
     const go = d => shots.scrollBy({ left: d * shots.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });

@@ -48,7 +48,7 @@ section{padding:72px 0}
 .links a{text-decoration:none}.links a:hover{text-decoration:underline}
 .yt{background:var(--card)}
 .yt .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
-.yt a.btn{background:#e62117;border-color:#e62117}
+.yt a.btn{background:var(--deep);border-color:var(--deep)}.yt a.btn svg{fill:var(--sun)}
 .about{background:var(--deep2);color:#fff}
 .about .wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:44px;align-items:center}
 .avatar{width:200px;aspect-ratio:1;border-radius:50%;background:var(--sun);color:#141a3d;display:grid;place-items:center;font-size:64px;font-weight:800}
@@ -113,3 +113,17 @@ a.plain{color:inherit;text-decoration:none}a.plain:hover{text-decoration:underli
 .factlinks{display:flex;flex-direction:column;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-weight:600;font-size:15px}
 @media(max-width:860px){.apphero .wrap{grid-template-columns:96px minmax(0,1fr);gap:20px}.appicon{width:96px;height:96px}.appbody{grid-template-columns:minmax(0,1fr)}.facts{position:static}}
 @media(max-width:520px){.apphero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{overflow-x:hidden}
+.pick{position:relative}
+.pick summary{list-style:none;cursor:pointer;color:var(--link)}
+.pick summary::-webkit-details-marker{display:none}
+.pick summary::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 0 3px 7px}
+.pick[open] summary::after{transform:rotate(-135deg);margin-bottom:-1px}
+.pick summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+.pickmenu{position:absolute;z-index:3;left:0;top:calc(100% + 8px);width:min(270px,78vw);background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px #0003;padding:6px}
+.pickmenu a{display:block;padding:10px 12px;border-radius:10px;color:var(--ink)}
+.pickmenu a:hover,.pickmenu a:focus-visible{background:var(--card);text-decoration:none}
+.pickmenu b{display:block;font-size:15px}.pickmenu small{display:block;font-size:13px;font-weight:400;color:var(--soft);line-height:1.35}
+.schoolnote{margin:14px 0 0;font-size:15px;color:#c9cff5;max-width:40em}
