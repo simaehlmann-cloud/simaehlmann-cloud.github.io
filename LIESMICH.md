@@ -48,7 +48,9 @@ Hand geschrieben:
 1. Neue App oder geänderter Kurztext: `werkzeuge/apps.json` bearbeiten
    (Reihenfolge, Kategorie `lernen`/`schule`/`sport`/`freizeit`, Kurztext,
    optional `play` = Google-Play-Paket, `school` = App-Store-ID der
-   Schul-Edition, `legal` = Ordner unter `rechtliches/`).
+   Schul-Edition, `legal` = Ordner unter `rechtliches/`, oder `privacy` = Pfad
+   der Datenschutzerklärung auf der Projektseite der App, z. B.
+   `TacticBoard/datenschutz.html`).
 2. Im Repo-Wurzelverzeichnis `python3 werkzeuge/app-seiten.py` ausführen.
    Das holt Beschreibung, Screenshots, Icon, Version und Preis aus dem App Store
    und schreibt `apps/<app>/` sowie die Liste in `index.html` (zwischen den

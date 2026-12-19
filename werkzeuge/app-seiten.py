@@ -2,7 +2,8 @@
 """Erzeugt die App-Seiten unter apps/<slug>/ und die App-Liste auf der Startseite.
 
 Quelle: werkzeuge/apps.json (von Hand gepflegt: Reihenfolge, Kategorie, Kurztext,
-Google-Play-Paket, Schul-Edition, Ordner der Rechtstexte) plus die öffentlichen
+Google-Play-Paket, Schul-Edition, Ordner der Rechtstexte unter rechtliches/ oder
+Pfad der Datenschutzerklärung auf der Projektseite der App) plus die öffentlichen
 Daten aus dem App Store (Beschreibung, Screenshots, Icon, Version, Preis).
 
 Aufruf im Repo-Wurzelverzeichnis:
@@ -146,8 +147,8 @@ def app_page(a, s, shots):
     if a.get("legal"):
         links.append(f'<a href="{up}{a["legal"]}datenschutz.html">Datenschutzerklärung der App</a>')
         links.append(f'<a href="{up}{a["legal"]}impressum.html">Impressum der App</a>')
-    if a.get("privacy_url"):
-        links.append(f'<a href="{e(a["privacy_url"])}">Datenschutzerklärung der App</a>')
+    if a.get("privacy"):
+        links.append(f'<a href="{up}{e(a["privacy"])}">Datenschutzerklärung der App</a>')
     shot_html = "".join(
         f'<img src="{f}" alt="Screenshot {i + 1} von {e(a["name"])}" loading="lazy" width="{w}" height="{h}">'
         for i, (f, w, h) in enumerate(shots))
