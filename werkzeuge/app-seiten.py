@@ -105,7 +105,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="theme-color" content="#1f2c4d">
 <link rel="icon" href="{up}logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
-<link rel="stylesheet" href="{up}style.css?v=2">
+<link rel="stylesheet" href="{up}style.css?v=3">
 {extra}
 </head>
 <body>
@@ -204,19 +204,19 @@ def card(a, s, school=None):
     links = [f'<a href="apps/{a["slug"]}/">Details</a>']
     if a.get("school"):
         sp = (school or {}).get("formattedPrice") or ""
-        links.append(f'<details class="pick"><summary class="sb"><svg class="si" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5H7zm5 14.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>App Store</summary><div class="pickmenu">'
+        links.append(f'<details class="pick"><summary class="sb as"><svg class="si" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5H7zm5 14.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>App Store</summary><div class="pickmenu">'
                      f'<a href="{AS.format(a["id"])}"><b>Normale Version</b><small>{"Gratis starten, Vollversion per In-App-Kauf" if a.get("iap") else e(price)}</small></a>'
                      f'<a href="{AS.format(a["school"])}"><b>Schulversion</b><small>{e(sp)} einmalig, alles enthalten, ohne In-App-Käufe, für Schul-iPads</small></a>'
                      f'</div></details>')
     else:
-        links.append(f'<a class="sb" href="{AS.format(a["id"])}"><svg class="si" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5H7zm5 14.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>App Store</a>')
+        links.append(f'<a class="sb as" href="{AS.format(a["id"])}"><svg class="si" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5H7zm5 14.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>App Store</a>')
     if a.get("play"):
-        links.append(f'<a class="sb" href="{GP.format(a["play"])}"><svg class="si" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>Google Play</a>')
+        links.append(f'<a class="sb gp" href="{GP.format(a["play"])}"><svg class="si" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>Google Play</a>')
     return (f'<article class="app" data-cat="{a["cat"]}">'
             f'<a href="apps/{a["slug"]}/" tabindex="-1" aria-hidden="true"><img src="apps/{a["slug"]}/icon.jpg" alt="" loading="lazy" width="76" height="76"></a>'
             f'<div><h3><a class="plain" href="apps/{a["slug"]}/">{e(a["name"])}</a></h3>'
             f'<span class="tag">{e(CATS[a["cat"]])} · {e(price)}</span><p>{e(a["tagline"])}</p>'
-            f'<div class="links">{"".join(links)}</div></div></article>')
+            f'</div><div class="links">{"".join(links)}</div></article>')
 
 
 def school_card(a, s, sch):
