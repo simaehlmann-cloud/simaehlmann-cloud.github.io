@@ -1,0 +1,26 @@
+// Menü (Hamburger) und Filter/Screenshot-Blättern für alle Seiten
+{
+  const b = document.getElementById('menu'), h = b && b.closest('header');
+  if (b) {
+    const set = o => { h.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Menü schließen' : 'Menü öffnen'); };
+    b.addEventListener('click', () => set(!h.classList.contains('open')));
+    document.getElementById('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  }
+
+  const cats = document.getElementById('cats'), list = document.getElementById('list');
+  if (cats && list) {
+    cats.addEventListener('click', e => {
+      const btn = e.target.closest('button'); if (!btn) return;
+      for (const x of cats.children) x.setAttribute('aria-pressed', x === btn);
+      for (const c of list.children) c.hidden = btn.dataset.k !== 'alle' && c.dataset.cat !== btn.dataset.k;
+    });
+  }
+
+  const shots = document.getElementById('shots');
+  if (shots) {
+    const go = d => shots.scrollBy({ left: d * shots.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    document.querySelectorAll('.shotnav button').forEach(x => x.addEventListener('click', () => go(+x.dataset.d)));
+    shots.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+  }
+}

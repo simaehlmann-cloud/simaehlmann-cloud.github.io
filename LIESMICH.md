@@ -1,7 +1,8 @@
 # Repo simaehlmann-cloud.github.io
 
-Dieses Repo gibt es nur, damit iOS geteilte Drawmory-Links direkt in der App
-öffnet (Universal Links). Apple sucht die Freigabe immer im Wurzelverzeichnis
+Dieses Repo ist die Homepage von Wisdompeak Apps
+(`https://simaehlmann-cloud.github.io/`) und sorgt außerdem dafür, dass iOS
+geteilte Drawmory- und MatheSnack-Links direkt in der App öffnet (Universal Links). Apple sucht die Freigabe immer im Wurzelverzeichnis
 der Domain – bei GitHub Pages ist das dieses besondere Repo, nicht das Repo
 `Drawmory`.
 
@@ -9,7 +10,10 @@ der Domain – bei GitHub Pages ist das dieses besondere Repo, nicht das Repo
 |---|---|
 | `.well-known/apple-app-site-association` | Freigabe für die App `de.drawmory.app` |
 | `.nojekyll` | Ohne diese leere Datei liefert GitHub Pages Ordner mit Punkt (`.well-known`) nicht aus |
-| `index.html` | Kleine Startseite, damit die Domain nicht leer ist |
+| `index.html`, `style.css`, `site.js` | Startseite mit allen Apps, YouTube, Über mich, Kontakt |
+| `impressum.html`, `datenschutz.html` | Impressum und Datenschutzerklärung der Website |
+| `apps/<app>/` | Eine Seite pro App mit Screenshots und Beschreibung (erzeugt, siehe unten) |
+| `logo.svg`, `og-image.png`, `apple-touch-icon.png` | Logo, Vorschaubild für geteilte Links, Homescreen-Icon |
 
 **Vor dem Hochladen:** In `apple-app-site-association` `DEINE_TEAM_ID` durch
 die zehnstellige Team-ID ersetzen (dieselbe wie im Secret `IOS_TEAM_ID`).
@@ -35,3 +39,21 @@ Datenschutzerklärung und Impressum hier, je App ein Ordner.
 
 Die Dateien hier nie von Hand ändern: im App-Repo ändern, `npm run legal`
 ausführen und den Ordner `docs/rechtliches/mathfunctions/` hierher kopieren.
+
+## App-Seiten aktualisieren (`apps/…`)
+
+Die App-Seiten und die App-Liste auf der Startseite werden erzeugt, nicht von
+Hand geschrieben:
+
+1. Neue App oder geänderter Kurztext: `werkzeuge/apps.json` bearbeiten
+   (Reihenfolge, Kategorie `lernen`/`schule`/`sport`/`freizeit`, Kurztext,
+   optional `play` = Google-Play-Paket, `school` = App-Store-ID der
+   Schul-Edition, `legal` = Ordner unter `rechtliches/`).
+2. Im Repo-Wurzelverzeichnis `python3 werkzeuge/app-seiten.py` ausführen.
+   Das holt Beschreibung, Screenshots, Icon, Version und Preis aus dem App Store
+   und schreibt `apps/<app>/` sowie die Liste in `index.html` (zwischen den
+   Marken `APPS:START`/`APPS:END` und `WALL:START`/`WALL:END`) neu.
+3. Änderungen prüfen und committen.
+
+Bei einer eigenen Domain `SITE` in `werkzeuge/app-seiten.py` sowie die
+`og:`-Adressen und `canonical` in `index.html` anpassen.
