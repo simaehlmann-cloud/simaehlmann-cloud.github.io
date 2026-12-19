@@ -22,12 +22,14 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Wisdompeak Apps","url":"https://simaehlmann-cloud.github.io/","logo":"https://simaehlmann-cloud.github.io/apple-touch-icon.png","email":"smaehlmann.appdev@gmail.com","founder":{"@type":"Person","name":"Simon Mählmann","jobTitle":"Lehrer und Fachseminarleiter Mathematik"},"sameAs":["https://www.youtube.com/@wisdompeakapps","https://apps.apple.com/de/developer/slmon-maehlmann/id6811330539","https://play.google.com/store/apps/developer?id=Wisdompeak+Apps"]}</script>
+
 </head>
 <body>
 <header><div class="wrap">
   <a class="logo" href="#top"><img src="logo.svg" alt="" width="42" height="42">Wisdompeak Apps</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
-  <nav id="nav"><a href="#apps">Meine Apps</a><a href="#youtube">YouTube</a><a href="#ueber-mich">Über mich</a><a href="#kontakt">Kontakt</a></nav>
+  <nav id="nav"><a href="#apps">Meine Apps</a><a href="#schulen">Für Schulen</a><a href="#youtube">YouTube</a><a href="#ueber-mich">Über mich</a><a href="#kontakt">Kontakt</a></nav>
 </div></header>
 
 <main id="top">
@@ -65,7 +67,7 @@
 
 <section id="apps"><div class="wrap">
   <h2>Meine Apps</h2>
-  <p class="intro">Die meisten Apps kannst du kostenlos nutzen und ausprobieren. Die Vollversion gibt es als einmaligen In-App-Kauf, ohne Abo. Für Schulen gibt es eigene Editionen mit allen Funktionen ohne In-App-Käufe, die sich über Apple School Manager verteilen lassen.</p>
+  <p class="intro">Die meisten Apps kannst du kostenlos nutzen und ausprobieren. Die Vollversion gibt es als einmaligen In-App-Kauf, ohne Abo. Für Schulen gibt es eigene Editionen, mehr dazu unter <a href="#schulen">Für Schulen</a>.</p>
   <div class="cats" id="cats" role="group" aria-label="Kategorie filtern">
     <button type="button" data-k="alle" aria-pressed="true">Alle</button>
     <button type="button" data-k="lernen" aria-pressed="false">Lernen</button>
@@ -96,6 +98,24 @@
 <article class="app" data-cat="freizeit"><a href="apps/haufenalarm/" tabindex="-1" aria-hidden="true"><img src="apps/haufenalarm/icon.jpg" alt="" loading="lazy" width="76" height="76"></a><div><h3><a class="plain" href="apps/haufenalarm/">Haufenalarm</a></h3><span class="tag">Freizeit &amp; Alltag · Gratis</span><p>Entspanntes Logikspiel: Finde die Hundehaufen unter dem Herbstlaub.</p><div class="links"><a href="apps/haufenalarm/">Details</a><a href="https://apps.apple.com/de/app/id6844124661">App Store</a></div></div></article>
 <article class="app" data-cat="freizeit"><a href="apps/vorratskammer/" tabindex="-1" aria-hidden="true"><img src="apps/vorratskammer/icon.jpg" alt="" loading="lazy" width="76" height="76"></a><div><h3><a class="plain" href="apps/vorratskammer/">Vorratskammer</a></h3><span class="tag">Freizeit &amp; Alltag · Gratis + In-App-Kauf</span><p>Wie lange reicht dein Notvorrat? Ruhig und übersichtlich auf einen Blick.</p><div class="links"><a href="apps/vorratskammer/">Details</a><a href="https://apps.apple.com/de/app/id6843651141">App Store</a></div></div></article>
 <!-- APPS:END -->
+  </div>
+</div></section>
+
+<section class="schools" id="schulen"><div class="wrap">
+  <h2>Für Schulen</h2>
+  <p class="intro">Für schuleigene iPads gibt es Schulversionen: einmal kaufen, alles freigeschaltet, keine In-App-Käufe. Sie lassen sich über Apple School Manager in größerer Stückzahl erwerben und per MDM auf die Geräte verteilen.</p>
+  <div class="schoolgrid">
+<!-- SCHULEN:START -->
+<article class="school"><img src="apps/zirkelwerk/icon.jpg" alt="" loading="lazy" width="64" height="64"><div><h3>Zirkelwerk Schule – Geometrie</h3><p class="price"><b>4,99 €</b> einmalig · alle Funktionen · keine In-App-Käufe</p><span class="disc">Bildungsrabatt ab 20 Lizenzen</span><p>Das Geometrieheft auf iPad und iPhone: Karopapier, Zirkel, Geodreieck und Lineal, maßstabsgetreu.</p><div class="links"><a href="https://apps.apple.com/de/app/id6835606868">Im App Store</a><a href="apps/zirkelwerk/">Mehr zur App</a></div></div></article>
+<article class="school"><img src="apps/mathfunctions/icon.jpg" alt="" loading="lazy" width="64" height="64"><div><h3>MathFunctions Explorer Schule</h3><p class="price"><b>7,99 €</b> einmalig · alle Funktionen · keine In-App-Käufe</p><span class="disc">Bildungsrabatt ab 20 Lizenzen</span><p>Am Regler ziehen und sehen, wie Parameter den Graphen einer Funktion verändern.</p><div class="links"><a href="https://apps.apple.com/de/app/id6848314473">Im App Store</a><a href="apps/mathfunctions/">Mehr zur App</a></div></div></article>
+<article class="school"><img src="apps/waagemodell/icon.jpg" alt="" loading="lazy" width="64" height="64"><div><h3>Waagemodell Schule</h3><p class="price"><b>7,99 €</b> einmalig · alle Funktionen · keine In-App-Käufe</p><span class="disc">Bildungsrabatt ab 20 Lizenzen</span><p>Gleichungen lösen am Waagemodell: Was du an der Waage tust, steht gleich in der Gleichung.</p><div class="links"><a href="https://apps.apple.com/de/app/id6847498471">Im App Store</a><a href="apps/waagemodell/">Mehr zur App</a></div></div></article>
+<article class="school"><img src="apps/mathe-jahrmarkt/icon.jpg" alt="" loading="lazy" width="64" height="64"><div><h3>Mathe-Jahrmarkt Schule</h3><p class="price"><b>6,99 €</b> einmalig · alle Funktionen · keine In-App-Käufe</p><p>Spielerisch fit für den Übergang von der Grundschule zur weiterführenden Schule.</p><div class="links"><a href="https://apps.apple.com/de/app/id6838463771">Im App Store</a><a href="apps/mathe-jahrmarkt/">Mehr zur App</a></div></div></article>
+<!-- SCHULEN:END -->
+  </div>
+  <div class="facts3">
+    <div><h3>So kommen die Apps aufs Schul-iPad</h3><ol><li>In Apple School Manager unter „Apps und Bücher“ nach der Schulversion suchen.</li><li>Gewünschte Anzahl an Lizenzen kaufen. Bei Zirkelwerk, MathFunctions Explorer und Waagemodell gibt es ab 20 Lizenzen den Bildungsrabatt von Apple.</li><li>Die Lizenzen im MDM (z. B. Jamf School, Relution, Mosyle) den Geräten zuweisen.</li></ol></div>
+    <div><h3>Datenschutz ohne Aufwand</h3><p>Die Schulversionen arbeiten offline, brauchen kein Konto und enthalten weder Werbung noch Tracking. Es werden keine personenbezogenen Daten an mich oder Dritte übertragen. Die Details stehen in der Datenschutzerklärung der jeweiligen App.</p></div>
+    <div><h3>Auch kostenlos für Lehrkräfte</h3><p>FairSeat, FairMix, MatheSnack und Blattwerk lassen sich kostenlos nutzen und mit einem einmaligen Kauf erweitern. Fragen zu Lizenzen oder Wünsche für den Unterricht? <a href="mailto:smaehlmann.appdev@gmail.com">Schreib mir</a>.</p></div>
   </div>
 </div></section>
 
