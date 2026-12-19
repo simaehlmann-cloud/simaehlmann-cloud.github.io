@@ -105,7 +105,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="theme-color" content="#1f2c4d">
 <link rel="icon" href="{up}logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
-<link rel="stylesheet" href="{up}style.css?v=4">
+<link rel="stylesheet" href="{up}style.css?v=5">
 {extra}
 </head>
 <body>
@@ -225,7 +225,7 @@ def school_card(a, s, sch):
             f'<div><h3>{e(sch.get("trackName") or a["name"])}</h3>'
             f'<p class="price"><b>{e(sch.get("formattedPrice") or "")}</b> einmalig · alle Funktionen · keine In-App-Käufe</p>{disc}'
             f'<p>{e(a["tagline"])}</p>'
-            f'<div class="links"><a href="{AS.format(a["school"])}">Im App Store</a><a href="apps/{a["slug"]}/">Mehr zur App</a></div></div></article>')
+            f'<div class="links"><a class="sb as" href="{AS.format(a["school"])}"><svg class="si" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5H7zm5 14.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>App Store</a><a href="apps/{a["slug"]}/">Mehr zur App</a></div></div></article>')
 
 
 def sitemap(apps):
