@@ -144,8 +144,8 @@ html{overflow-x:hidden}
 
 /* Store-Buttons auf den Karten */
 .links{align-items:center}
-.links .sb{display:inline-flex;align-items:center;gap:6px;background:var(--deep);color:#fff;border-radius:10px;padding:7px 12px;min-height:36px;font-size:14px;text-decoration:none}
+.links .sb{display:inline-flex;align-items:center;gap:5px;background:var(--deep);color:#fff;border-radius:8px;padding:5px 10px;min-height:30px;font-size:13px;line-height:1.2;text-decoration:none;white-space:nowrap}
 .links .sb:hover{background:var(--deep2);text-decoration:none}
-.links .sb .si{width:15px;height:15px;fill:var(--sun);flex:none}
+.links .sb .si{width:14px;height:14px;fill:var(--sun);flex:none}
 .pick summary.sb{color:#fff}
 .pick summary.sb::after{border-color:#fff}
