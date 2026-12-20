@@ -53,7 +53,9 @@ Hand geschrieben:
    der Datenschutzerklärung auf der Projektseite der App, z. B.
    `TacticBoard/datenschutz.html`; `iap: true` = gratis mit Vollversion per
    In-App-Kauf; `edu_discount: true` = Schulversion mit Bildungsrabatt ab 20
-   Lizenzen).
+   Lizenzen; `hidden: true` = App-Seite wird erzeugt, die App erscheint aber
+   nicht in der Liste und der Icon-Wand der Startseite, z. B. MathWarrior, das
+   nur im Text „Über mich“ verlinkt ist).
 2. Im Repo-Wurzelverzeichnis `python3 werkzeuge/app-seiten.py` ausführen.
    Das holt Beschreibung, Screenshots, Icon, Version und Preis aus dem App Store
    und schreibt `apps/<app>/` sowie die Liste in `index.html` (zwischen den
