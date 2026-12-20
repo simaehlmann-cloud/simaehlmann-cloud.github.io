@@ -12,6 +12,7 @@ der Domain – bei GitHub Pages ist das dieses besondere Repo, nicht das Repo
 | `.nojekyll` | Ohne diese leere Datei liefert GitHub Pages Ordner mit Punkt (`.well-known`) nicht aus |
 | `index.html`, `style.css`, `site.js` | Startseite mit allen Apps, YouTube, Über mich, Kontakt |
 | `impressum.html`, `datenschutz.html` | Impressum und Datenschutzerklärung der Website |
+| `404.html` | Eigene Fehlerseite für nicht vorhandene Adressen (Pfade absolut mit `/`) |
 | `apps/<app>/` | Eine Seite pro App mit Screenshots und Beschreibung (erzeugt, siehe unten) |
 | `robots.txt`, `sitemap.xml` | Für Suchmaschinen (Sitemap wird erzeugt) |
 | `logo.svg`, `og-image.png`, `apple-touch-icon.png` | Logo, Vorschaubild für geteilte Links, Homescreen-Icon |
