@@ -13,7 +13,7 @@
     cats.addEventListener('click', e => {
       const btn = e.target.closest('button'); if (!btn) return;
       for (const x of cats.children) x.setAttribute('aria-pressed', x === btn);
-      for (const c of list.children) c.hidden = btn.dataset.k !== 'alle' && c.dataset.cat !== btn.dataset.k;
+      for (const c of list.children) c.hidden = btn.dataset.k !== 'alle' && !c.dataset.cat.split(' ').includes(btn.dataset.k);
     });
   }
 
