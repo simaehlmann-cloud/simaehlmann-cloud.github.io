@@ -105,7 +105,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="theme-color" content="#1f2c4d">
 <link rel="icon" href="{up}logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
-<link rel="stylesheet" href="{up}style.css?v=5">
+<link rel="stylesheet" href="{up}style.css?v=6">
 {extra}
 </head>
 <body>
@@ -287,6 +287,8 @@ def main():
                 os.remove(os.path.join(d, old))
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(app_page(a, s, shots, store.get(str(a.get("school")))))
+        if a.get("hidden"):
+            continue  # eigene Seite ja, aber nicht in Liste und Icon-Wand
         cards.append(card(a, s, store.get(str(a.get("school")))))
         if a.get("school") and store.get(str(a["school"])):
             schools.append(school_card(a, s, store[str(a["school"])]))
