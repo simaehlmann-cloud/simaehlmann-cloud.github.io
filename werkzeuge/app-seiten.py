@@ -22,6 +22,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONF = os.path.join(ROOT, "werkzeuge", "apps.json")
+SPELLING = os.path.join(ROOT, "werkzeuge", "schreibweisen.txt")
 CACHE = os.path.join(ROOT, "werkzeuge", "appstore-daten.json")
 ARTIST = 6811330539
 SITE = "https://simaehlmann-cloud.github.io/"  # bei eigener Domain hier ändern
@@ -65,6 +66,39 @@ def download(url, path, offline):
         f.write(fetch(url))
 
 
+def load_spelling():
+    """Schreibweisen für Zwischenüberschriften, Schlüssel in Großbuchstaben (ß wird SS)."""
+    words = {}
+    with open(SPELLING, encoding="utf-8") as f:
+        for line in f:
+            w = line.strip()
+            if w and not w.startswith("#"):
+                words[w.upper()] = w
+    return words
+
+
+SPELLING_WORDS = None
+UNKNOWN_WORDS = set()
+
+
+def heading_case(line):
+    """GROSS geschriebene App-Store-Zwischenüberschrift in normale Schreibweise bringen."""
+    global SPELLING_WORDS
+    if SPELLING_WORDS is None:
+        SPELLING_WORDS = load_spelling()
+
+    def fix(m):
+        w = m.group(0)
+        if w.upper() in SPELLING_WORDS:
+            return SPELLING_WORDS[w.upper()]
+        UNKNOWN_WORDS.add(w)
+        return w.lower()
+
+    out = re.sub(r"[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß'’/\-]*", fix, line)
+    m = re.search(r"[A-Za-zÄÖÜäöüß]", out)
+    return out[:m.start()] + out[m.start()].upper() + out[m.start() + 1:] if m else out
+
+
 def desc_html(text):
     """App-Store-Beschreibung in Absätze, Listen und Zwischenüberschriften umwandeln."""
     out, items = [], []
@@ -83,7 +117,7 @@ def desc_html(text):
             flush()
             letters = re.sub(r"[^A-Za-zÄÖÜäöüß]", "", l)
             if len(l) < 60 and letters and letters.upper() == letters and len(letters) > 2:
-                out.append(f"<h3>{e(l.capitalize())}</h3>")
+                out.append(f"<h3>{e(heading_case(l))}</h3>")
             else:
                 out.append(f"<p>{e(l)}</p>")
         flush()
@@ -308,6 +342,9 @@ def main():
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sitemap([a for a in apps if str(a["id"]) in store]))
     print(f"{len(cards)} App-Seiten geschrieben.")
+    if UNKNOWN_WORDS:
+        print("Unbekannte Wörter in Zwischenüberschriften (kleingeschrieben, bitte in "
+              "werkzeuge/schreibweisen.txt ergänzen):", ", ".join(sorted(UNKNOWN_WORDS)))
 
 
 if __name__ == "__main__":
