@@ -61,6 +61,9 @@ Hand geschrieben:
    Das holt Beschreibung, Screenshots, Icon, Version und Preis aus dem App Store
    und schreibt `apps/<app>/` sowie die Liste in `index.html` (zwischen den
    Marken `APPS`, `WALL` und `SCHULEN`) sowie `sitemap.xml` neu.
+   Zwischenüberschriften, die im App Store in GROSSBUCHSTABEN stehen, werden
+   mit `werkzeuge/schreibweisen.txt` richtig geschrieben (Nomen groß). Meldet
+   das Skript „Unbekannte Wörter“, diese dort in richtiger Schreibweise ergänzen.
 3. Änderungen prüfen und committen.
 
 Bei einer eigenen Domain `SITE` in `werkzeuge/app-seiten.py` sowie die
