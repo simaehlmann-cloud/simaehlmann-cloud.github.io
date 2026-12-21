@@ -1,7 +1,8 @@
 # Repo simaehlmann-cloud.github.io
 
-Dieses Repo ist die Homepage von Wisdompeak Apps
-(`https://simaehlmann-cloud.github.io/`) und sorgt außerdem dafür, dass iOS
+Die Homepage von Wisdompeak Apps ist nach **https://wisdompeak.de/** umgezogen
+(Repo `simaehlmann-cloud/wisdompeak.de`). Dieses Repo leitet die alten Homepage-Adressen
+dorthin weiter und sorgt außerdem dafür, dass iOS
 geteilte Drawmory- und MatheSnack-Links direkt in der App öffnet (Universal Links). Apple sucht die Freigabe immer im Wurzelverzeichnis
 der Domain – bei GitHub Pages ist das dieses besondere Repo, nicht das Repo
 `Drawmory`.
@@ -10,12 +11,10 @@ der Domain – bei GitHub Pages ist das dieses besondere Repo, nicht das Repo
 |---|---|
 | `.well-known/apple-app-site-association` | Freigabe für die App `de.drawmory.app` |
 | `.nojekyll` | Ohne diese leere Datei liefert GitHub Pages Ordner mit Punkt (`.well-known`) nicht aus |
-| `index.html`, `style.css`, `site.js` | Startseite mit allen Apps, YouTube, Über mich, Kontakt |
-| `impressum.html`, `datenschutz.html` | Impressum und Datenschutzerklärung der Website |
+| `index.html`, `impressum.html`, `datenschutz.html`, `apps/<app>/index.html` | Weiterleitungen auf dieselbe Seite unter wisdompeak.de |
 | `404.html` | Eigene Fehlerseite für nicht vorhandene Adressen (Pfade absolut mit `/`) |
-| `apps/<app>/` | Eine Seite pro App mit Screenshots und Beschreibung (erzeugt, siehe unten) |
-| `robots.txt`, `sitemap.xml` | Für Suchmaschinen (Sitemap wird erzeugt) |
-| `logo.svg`, `og-image.png`, `apple-touch-icon.png` | Logo, Vorschaubild für geteilte Links, Homescreen-Icon |
+| `robots.txt` | Für Suchmaschinen (Sitemap liegt jetzt unter wisdompeak.de) |
+| `logo.svg`, `style.css`, `site.js`, `og-image.png`, `apple-touch-icon.png` | Bleiben für die Fehlerseite und ältere geteilte Links |
 
 **Vor dem Hochladen:** In `apple-app-site-association` `DEINE_TEAM_ID` durch
 die zehnstellige Team-ID ersetzen (dieselbe wie im Secret `IOS_TEAM_ID`).
@@ -42,29 +41,11 @@ Datenschutzerklärung und Impressum hier, je App ein Ordner.
 Die Dateien hier nie von Hand ändern: im App-Repo ändern, `npm run legal`
 ausführen und den Ordner `docs/rechtliches/mathfunctions/` hierher kopieren.
 
-## App-Seiten aktualisieren (`apps/…`)
+## Wichtig: keine Custom Domain in diesem Repo
 
-Die App-Seiten und die App-Liste auf der Startseite werden erzeugt, nicht von
-Hand geschrieben:
+Hier darf **keine** eigene Domain eingetragen werden (Settings → Pages → Custom domain, Datei
+`CNAME`). GitHub würde sonst alle Adressen unter simaehlmann-cloud.github.io umleiten, auch
+`.well-known/`, `rechtliches/` und die Projektseiten. Apple folgt bei Universal Links keinen
+Weiterleitungen, Drawmory- und MatheSnack-Links würden dann nicht mehr in der App öffnen.
 
-1. Neue App oder geänderter Kurztext: `werkzeuge/apps.json` bearbeiten
-   (Reihenfolge, Kategorie `lernen`/`schule`/`sport`/`freizeit`, Kurztext,
-   optional `play` = Google-Play-Paket, `school` = App-Store-ID der
-   Schul-Edition, `legal` = Ordner unter `rechtliches/`, oder `privacy` = Pfad
-   der Datenschutzerklärung auf der Projektseite der App, z. B.
-   `TacticBoard/datenschutz.html`; `iap: true` = gratis mit Vollversion per
-   In-App-Kauf; `edu_discount: true` = Schulversion mit Bildungsrabatt ab 20
-   Lizenzen; `hidden: true` = App-Seite wird erzeugt, die App erscheint aber
-   nicht in der Liste und der Icon-Wand der Startseite, z. B. MathWarrior, das
-   nur im Text „Über mich“ verlinkt ist).
-2. Im Repo-Wurzelverzeichnis `python3 werkzeuge/app-seiten.py` ausführen.
-   Das holt Beschreibung, Screenshots, Icon, Version und Preis aus dem App Store
-   und schreibt `apps/<app>/` sowie die Liste in `index.html` (zwischen den
-   Marken `APPS`, `WALL` und `SCHULEN`) sowie `sitemap.xml` neu.
-   Zwischenüberschriften, die im App Store in GROSSBUCHSTABEN stehen, werden
-   mit `werkzeuge/schreibweisen.txt` richtig geschrieben (Nomen groß). Meldet
-   das Skript „Unbekannte Wörter“, diese dort in richtiger Schreibweise ergänzen.
-3. Änderungen prüfen und committen.
-
-Bei einer eigenen Domain `SITE` in `werkzeuge/app-seiten.py` sowie die
-`og:`-Adressen und `canonical` in `index.html` anpassen.
+App-Seiten und Startseite werden jetzt im Repo `wisdompeak.de` gepflegt (`werkzeuge/app-seiten.py`).
