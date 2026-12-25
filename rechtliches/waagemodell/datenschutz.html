@@ -63,7 +63,7 @@
     <li>die gewählte Sprache (Deutsch oder Englisch), falls sie in den Einstellungen festgelegt wurde,</li>
     <li>in der nativen Android- und iOS-App den letzten freien Rechenstand (Gleichungen, Kontext und Rechenschritte, keine Lernpfad-Aufgaben).</li>
   </ul>
-  <p>Aufgaben und Umformungen des freien Rechnens können in der nativen App nach einem Neustart wiederhergestellt werden. Beim Deinstallieren der App wird deren lokaler Speicher entfernt. Bereits exportierte oder an andere Apps weitergegebene Dateien bleiben davon unberührt.</p>
+  <p>Aufgaben und Umformungen des freien Rechnens können in der nativen App nach einem Neustart wiederhergestellt werden. Lernfortschritt und Einstellungen legt die native App zusätzlich im festen App-Speicher ab (iOS: UserDefaults, Android: SharedPreferences), damit sie nicht verloren gehen, wenn das System bei wenig Speicherplatz aufräumt. Beim Deinstallieren der App wird beides entfernt. Bereits exportierte oder an andere Apps weitergegebene Dateien bleiben davon unberührt.</p>
 
   <h2>4. Berechtigungen</h2>
   <p>Die App fordert keine Berechtigungen für Kamera, Mikrofon, Fotos, Kontakte, Standort oder Mitteilungen an.</p>
