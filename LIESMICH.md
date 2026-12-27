@@ -38,12 +38,14 @@ Datenschutzerklärung und Impressum hier, je App ein Ordner.
 |---|---|---|
 | `rechtliches/mathfunctions/` | Repo MathFunctions-Explorer, `npm run legal` → `docs/rechtliches/mathfunctions/` | `https://simaehlmann-cloud.github.io/rechtliches/mathfunctions/datenschutz.html` (normale App und Schulversion) |
 | `rechtliches/todo-organizer/` | Repo ToDo-Organizer, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/todo-organizer/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./` und `index-en.html`) |
+| `rechtliches/vorratskammer/` | Repo vorratskammer, in `app/`: `dart run tool/make_legal_pages.dart ../../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/vorratskammer/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `index.html` und `index-en.html`) |
 
 Die Dateien hier nie von Hand ändern: im App-Repo ändern, `npm run legal`
 ausführen und den Ordner `docs/rechtliches/mathfunctions/` hierher kopieren.
 
 `ToDo-Organizer/` enthält Weiterleitungen von den alten Adressen der Seiten. Sie greifen erst,
 wenn das Repo ToDo-Organizer privat ist und dort keine GitHub Pages mehr laufen.
+Ebenso `vorratskammer/` für die alten Adressen der Vorratskammer (Repo vorratskammer).
 
 ## Wichtig: keine Custom Domain in diesem Repo
 
