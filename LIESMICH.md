@@ -37,9 +37,13 @@ Datenschutzerklärung und Impressum hier, je App ein Ordner.
 | Ordner | Quelle | Datenschutz-URL in App Store Connect |
 |---|---|---|
 | `rechtliches/mathfunctions/` | Repo MathFunctions-Explorer, `npm run legal` → `docs/rechtliches/mathfunctions/` | `https://simaehlmann-cloud.github.io/rechtliches/mathfunctions/datenschutz.html` (normale App und Schulversion) |
+| `rechtliches/todo-organizer/` | Repo ToDo-Organizer, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/todo-organizer/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./` und `index-en.html`) |
 
 Die Dateien hier nie von Hand ändern: im App-Repo ändern, `npm run legal`
 ausführen und den Ordner `docs/rechtliches/mathfunctions/` hierher kopieren.
+
+`ToDo-Organizer/` enthält Weiterleitungen von den alten Adressen der Seiten. Sie greifen erst,
+wenn das Repo ToDo-Organizer privat ist und dort keine GitHub Pages mehr laufen.
 
 ## Wichtig: keine Custom Domain in diesem Repo
 
