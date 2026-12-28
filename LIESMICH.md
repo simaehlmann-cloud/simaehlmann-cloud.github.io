@@ -42,6 +42,7 @@ Datenschutzerklärung und Impressum hier, je App ein Ordner.
 | `rechtliches/mathe-jahrmarkt/` | Repo mathe-jahrmarkt, `npm run rechtliches` → Inhalt von `docs/` hierher kopieren | `https://simaehlmann-cloud.github.io/rechtliches/mathe-jahrmarkt/datenschutz.html` (Support: `./`); Schulversion `…/mathe-jahrmarkt/schule/datenschutz.html` (Support: `…/schule/`) |
 | `rechtliches/mathesnack/` | Repo MatheSnack, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/mathesnack/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
 | `rechtliches/sneakplay/` | Repo SneakPlay, `python3 tools/make-legal.py ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/sneakplay/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
+| `rechtliches/fairseat/` | Repo FairSeat, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/fairseat/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./` und `index-en.html`) |
 
 Die Dateien hier nie von Hand ändern: im App-Repo ändern, `npm run legal`
 ausführen und den Ordner `docs/rechtliches/mathfunctions/` hierher kopieren.
@@ -51,6 +52,8 @@ wenn das Repo ToDo-Organizer privat ist und dort keine GitHub Pages mehr laufen.
 Ebenso `vorratskammer/` für die alten Adressen der Vorratskammer (Repo vorratskammer).
 Ebenso `mathe-jahrmarkt/` für die alten Adressen des Mathe-Jahrmarkts und der Schulversion (Repo mathe-jahrmarkt).
 Ebenso `SneakPlay/` für die alten Adressen von SneakPlay (Repo SneakPlay).
+Ebenso `FairSeat/` für die alten Adressen von FairSeat (Repo FairSeat). Diesen Ordner nie löschen: FairSeat bis 2.1.1
+verlinkt beim Weiterempfehlen fest auf `/FairSeat/fairseat/download.html`.
 
 `MatheSnack/` enthält Weiterleitungen von den alten Adressen **und** die Hinweisseite `MatheSnack/open/`,
 auf die alle QR-Codes der App zeigen. Diesen Ordner nie löschen oder umbenennen: Die Adresse steht fest in
