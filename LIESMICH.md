@@ -42,6 +42,7 @@ Datenschutzerklärung und Impressum hier, je App ein Ordner.
 | `rechtliches/mathesnack/` | Repo MatheSnack, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/mathesnack/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
 | `rechtliches/sneakplay/` | Repo SneakPlay, `python3 tools/make-legal.py ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/sneakplay/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
 | `rechtliches/kickmind/` | Repo KickMind, `python3 tools/make-legal.py ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/kickmind/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
+| `rechtliches/partykeller/` | Repo partykeller, `python3 tools/make-legal.py ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/partykeller/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
 | `rechtliches/fairseat/` | Repo FairSeat, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/fairseat/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./` und `index-en.html`) |
 | `rechtliches/drawmory/` | Repo Drawmory, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/drawmory/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
 

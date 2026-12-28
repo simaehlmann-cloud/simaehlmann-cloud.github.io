@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Hilfe und Kontakt – Partykeller</title>
+<meta name="theme-color" content="#1d100d">
+<style>
+  :root { --bg:#1d100d; --card:#2c1a14; --text:#f4f1e6; --muted:#d0b8a4; --ink:#ffca68; --on-ink:#241c00; --line:#553628; color-scheme:dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; padding:calc(24px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    background:var(--bg); color:var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height:1.6;
+  }
+  main { max-width:760px; margin:0 auto; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; }
+  h1 { font-size:clamp(26px,5vw,34px); margin:0 0 4px; line-height:1.2; }
+  h2 { font-size:clamp(18px,4vw,21px); margin:30px 0 8px; }
+  .stand { color:var(--muted); font-size:14px; margin:0 0 24px; }
+  address { font-style:normal; }
+  a { color:var(--ink); word-break:break-word; }
+  pre { white-space:pre-wrap; font-size:13px; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  .links { margin-top:32px; display:flex; flex-wrap:wrap; gap:10px; }
+  .links a { display:inline-block; padding:12px 20px; border-radius:999px; text-decoration:none; font-weight:700;
+             border:1px solid var(--line); color:var(--text); background:var(--card); }
+  .links a.back { background:var(--ink); border-color:var(--ink); color:var(--on-ink); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Partykeller</h1>
+  <p class="stand">Kicker, Darts, Billard und Airhockey · Hilfe und Support</p>
+
+  <div lang="de">
+  <h2>Hilfe und Kontakt</h2>
+  <p>Fragen, Ideen oder ein Fehler gefunden? Schreiben Sie an <a href="mailto:smaehlmann.appdev@gmail.com">smaehlmann.appdev@gmail.com</a>. Bei Fehlern helfen das Gerätemodell, die App-Version (steht oben in den Einstellungen) und ein Bildschirmfoto.</p>
+  <ul>
+    <li><b>Regeln und Steuerung:</b> Im Keller auf „Regeln“ tippen oder im Spiel auf das Fragezeichen.</li>
+    <li><b>WLAN-Duell klappt nicht:</b> Beide Geräte brauchen dieselbe App-Version und dasselbe WLAN. Gastnetze sperren die Verbindung zwischen Geräten oft. Der App in den Einstellungen des Geräts den Zugriff auf Kamera und lokales Netzwerk erlauben.</li>
+    <li><b>Neu anfangen:</b> Einstellungen → Spielstände löschen.</li>
+  </ul>
+  </div>
+
+  <div lang="en">
+  <h2>Help and contact</h2>
+  <p>Questions, ideas or found a bug? Write to <a href="mailto:smaehlmann.appdev@gmail.com">smaehlmann.appdev@gmail.com</a>. For bugs, please include your device model, the app version (shown at the top of the settings) and a screenshot.</p>
+  <ul>
+    <li><b>Rules and controls:</b> Tap “Rules” in the cellar or the question mark during a game.</li>
+    <li><b>Wi-Fi duel does not connect:</b> Both devices need the same app version and the same Wi-Fi. Guest networks often block connections between devices. Allow the app to use the camera and the local network in your device settings.</li>
+    <li><b>Start over:</b> Settings → Delete game records.</li>
+  </ul>
+  </div>
+  <div class="links">
+    <a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a><a href="lizenzen.html">Lizenzen</a>
+    <a href="datenschutz-en.html">Privacy</a><a href="impressum-en.html">Legal notice</a><a href="lizenzen-en.html">Licences</a>
+  </div>
+</main>
+</body>
+</html>
