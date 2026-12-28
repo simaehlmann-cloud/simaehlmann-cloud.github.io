@@ -23,8 +23,7 @@ Prüfen nach dem Hochladen: Im Browser
 `https://simaehlmann-cloud.github.io/.well-known/apple-app-site-association`
 öffnen – es muss der Text mit deiner Team-ID erscheinen, keine 404-Seite.
 
-Die Seiten von FairMix und Drawmory (`/FairMix/`, `/Drawmory/`) bleiben davon
-unberührt. Die Freigabe gilt nur für die Pfade `/Drawmory/open/…` und alte
+Die Seiten von FairMix (`/FairMix/`) bleiben davon unberührt. Die Freigabe gilt nur für die Pfade `/Drawmory/open/…` und alte
 Links `/Drawmory/#t=…` – Datenschutzerklärung und Impressum öffnen weiterhin
 im Browser.
 
@@ -43,6 +42,7 @@ Datenschutzerklärung und Impressum hier, je App ein Ordner.
 | `rechtliches/mathesnack/` | Repo MatheSnack, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/mathesnack/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
 | `rechtliches/sneakplay/` | Repo SneakPlay, `python3 tools/make-legal.py ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/sneakplay/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
 | `rechtliches/fairseat/` | Repo FairSeat, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/fairseat/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./` und `index-en.html`) |
+| `rechtliches/drawmory/` | Repo Drawmory, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/drawmory/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
 
 Die Dateien hier nie von Hand ändern: im App-Repo ändern, `npm run legal`
 ausführen und den Ordner `docs/rechtliches/mathfunctions/` hierher kopieren.
@@ -58,6 +58,10 @@ verlinkt beim Weiterempfehlen fest auf `/FairSeat/fairseat/download.html`.
 `MatheSnack/` enthält Weiterleitungen von den alten Adressen **und** die Hinweisseite `MatheSnack/open/`,
 auf die alle QR-Codes der App zeigen. Diesen Ordner nie löschen oder umbenennen: Die Adresse steht fest in
 der App und in der Freigabedatei. Er greift erst, wenn das Repo MatheSnack keine GitHub Pages mehr hat.
+
+`Drawmory/` enthält ebenso Weiterleitungen **und** die Hinweisseite `Drawmory/open/`, auf die alle QR-Codes und geteilten
+Links der App zeigen. Diesen Ordner nie löschen oder umbenennen: Die Adresse steht fest in der App und in der
+Freigabedatei. Er greift erst, wenn das Repo Drawmory privat ist und dort keine GitHub Pages mehr laufen.
 
 ## Wichtig: keine Custom Domain in diesem Repo
 
