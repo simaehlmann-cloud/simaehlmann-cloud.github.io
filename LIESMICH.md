@@ -23,7 +23,7 @@ Prüfen nach dem Hochladen: Im Browser
 `https://simaehlmann-cloud.github.io/.well-known/apple-app-site-association`
 öffnen – es muss der Text mit deiner Team-ID erscheinen, keine 404-Seite.
 
-Die Seiten von FairMix (`/FairMix/`) bleiben davon unberührt. Die Freigabe gilt nur für die Pfade `/Drawmory/open/…` und alte
+Die Freigabe gilt nur für die Pfade `/Drawmory/open/…` und alte
 Links `/Drawmory/#t=…` – Datenschutzerklärung und Impressum öffnen weiterhin
 im Browser.
 
@@ -44,6 +44,7 @@ Datenschutzerklärung und Impressum hier, je App ein Ordner.
 | `rechtliches/kickmind/` | Repo KickMind, `python3 tools/make-legal.py ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/kickmind/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
 | `rechtliches/partykeller/` | Repo partykeller, `python3 tools/make-legal.py ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/partykeller/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
 | `rechtliches/fairseat/` | Repo FairSeat, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/fairseat/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./` und `index-en.html`) |
+| `rechtliches/fairmix/` | Repo FairMix, `node make-legal-pages.js` → Ordner `docs/rechtliches/fairmix/` hierher kopieren | `https://simaehlmann-cloud.github.io/rechtliches/fairmix/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
 | `rechtliches/drawmory/` | Repo Drawmory, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/drawmory/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
 
 Die Dateien hier nie von Hand ändern: im App-Repo ändern, `npm run legal`
@@ -57,6 +58,7 @@ Ebenso `SneakPlay/` für die alten Adressen von SneakPlay (Repo SneakPlay).
 Ebenso `KickMind/` für die Adressen, die anfangs für KickMind vorgesehen waren (Repo KickMind, dort GitHub Pages nicht einschalten).
 Ebenso `FairSeat/` für die alten Adressen von FairSeat (Repo FairSeat). Diesen Ordner nie löschen: FairSeat bis 2.1.1
 verlinkt beim Weiterempfehlen fest auf `/FairSeat/fairseat/download.html`.
+Ebenso `FairMix/` für die alten Adressen von FairMix (Repo FairMix).
 
 `MatheSnack/` enthält Weiterleitungen von den alten Adressen **und** die Hinweisseite `MatheSnack/open/`,
 auf die alle QR-Codes der App zeigen. Diesen Ordner nie löschen oder umbenennen: Die Adresse steht fest in
