@@ -46,6 +46,7 @@ Datenschutzerklärung und Impressum hier, je App ein Ordner.
 | `rechtliches/fairseat/` | Repo FairSeat, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/fairseat/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./` und `index-en.html`) |
 | `rechtliches/fairmix/` | Repo FairMix, `node make-legal-pages.js` → Ordner `docs/rechtliches/fairmix/` hierher kopieren | `https://simaehlmann-cloud.github.io/rechtliches/fairmix/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
 | `rechtliches/drawmory/` | Repo Drawmory, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/drawmory/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
+| `rechtliches/turnierkompass/` | Repo turnierplaner, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/turnierkompass/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./` und `index-en.html`) |
 
 Die Dateien hier nie von Hand ändern: im App-Repo ändern, `npm run legal`
 ausführen und den Ordner `docs/rechtliches/mathfunctions/` hierher kopieren.
@@ -59,6 +60,8 @@ Ebenso `KickMind/` für die Adressen, die anfangs für KickMind vorgesehen waren
 Ebenso `FairSeat/` für die alten Adressen von FairSeat (Repo FairSeat). Diesen Ordner nie löschen: FairSeat bis 2.1.1
 verlinkt beim Weiterempfehlen fest auf `/FairSeat/fairseat/download.html`.
 Ebenso `FairMix/` für die alten Adressen von FairMix (Repo FairMix).
+Ebenso `turnierplaner/` für die alten Adressen von Turnierkompass, früher TurnierPro (Repo turnierplaner). Diesen Ordner nie löschen:
+Die App bis 1.2.1 verlinkt beim Weiterempfehlen fest auf `/turnierplaner/download.html`.
 
 `MatheSnack/` enthält Weiterleitungen von den alten Adressen **und** die Hinweisseite `MatheSnack/open/`,
 auf die alle QR-Codes der App zeigen. Diesen Ordner nie löschen oder umbenennen: Die Adresse steht fest in
