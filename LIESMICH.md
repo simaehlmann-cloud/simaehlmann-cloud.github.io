@@ -47,6 +47,7 @@ Datenschutzerklärung und Impressum hier, je App ein Ordner.
 | `rechtliches/fairmix/` | Repo FairMix, `node make-legal-pages.js` → Ordner `docs/rechtliches/fairmix/` hierher kopieren | `https://simaehlmann-cloud.github.io/rechtliches/fairmix/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
 | `rechtliches/drawmory/` | Repo Drawmory, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/drawmory/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
 | `rechtliches/turnierkompass/` | Repo turnierplaner, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/turnierkompass/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./` und `index-en.html`) |
+| `rechtliches/zeigewerk/` | Repo tafelregie, `node tools/rechtsseiten.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/zeigewerk/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./` und `index-en.html`) |
 
 Die Dateien hier nie von Hand ändern: im App-Repo ändern, `npm run legal`
 ausführen und den Ordner `docs/rechtliches/mathfunctions/` hierher kopieren.
