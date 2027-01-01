@@ -48,6 +48,7 @@ Datenschutzerklärung und Impressum hier, je App ein Ordner.
 | `rechtliches/drawmory/` | Repo Drawmory, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/drawmory/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./`) |
 | `rechtliches/turnierkompass/` | Repo turnierplaner, `node make-legal-pages.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/turnierkompass/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./` und `index-en.html`) |
 | `rechtliches/zeigewerk/` | Repo tafelregie, `node tools/rechtsseiten.js ../simaehlmann-cloud.github.io` | `https://simaehlmann-cloud.github.io/rechtliches/zeigewerk/datenschutz.html` (Englisch: `datenschutz-en.html`, Support: `./` und `index-en.html`) |
+| `rechtliches/ascheplatz/` | Repo Ascheplatz, alle Dateien aus `docs/` unverändert hierher kopieren | `https://simaehlmann-cloud.github.io/rechtliches/ascheplatz/datenschutz.html` (Englisch: `privacy-en.html`, Support: `./` und `support-en.html`) |
 
 Die Dateien hier nie von Hand ändern: im App-Repo ändern, `npm run legal`
 ausführen und den Ordner `docs/rechtliches/mathfunctions/` hierher kopieren.
@@ -58,6 +59,7 @@ Ebenso `vorratskammer/` für die alten Adressen der Vorratskammer (Repo vorratsk
 Ebenso `mathe-jahrmarkt/` für die alten Adressen des Mathe-Jahrmarkts und der Schulversion (Repo mathe-jahrmarkt).
 Ebenso `SneakPlay/` für die alten Adressen von SneakPlay (Repo SneakPlay).
 Ebenso `KickMind/` für die Adressen, die anfangs für KickMind vorgesehen waren (Repo KickMind, dort GitHub Pages nicht einschalten).
+Ebenso `Ascheplatz/` für die Adressen, die anfangs für Ascheplatz vorgesehen waren (Repo Ascheplatz, dort GitHub Pages nicht einschalten).
 Ebenso `FairSeat/` für die alten Adressen von FairSeat (Repo FairSeat). Diesen Ordner nie löschen: FairSeat bis 2.1.1
 verlinkt beim Weiterempfehlen fest auf `/FairSeat/fairseat/download.html`.
 Ebenso `FairMix/` für die alten Adressen von FairMix (Repo FairMix).
